@@ -1,6 +1,19 @@
 import { useState } from 'react';
 import { Card, Subtask } from '../types';
 import { X, Save, Plus, Trash2 } from 'lucide-react';
+import { CKEditor } from '@ckeditor/ckeditor5-react';
+import {
+    ClassicEditor,
+    Essentials,
+    Bold,
+    Italic,
+    List,
+    Markdown,
+    Paragraph,
+    Heading,
+    Link
+} from 'ckeditor5';
+import 'ckeditor5/ckeditor5.css';
 
 interface TaskFormProps {
     initialData?: Card;
@@ -15,6 +28,7 @@ export function TaskForm({ initialData, categories, onSave, onCancel }: TaskForm
     const [repeatFrequency, setRepeatFrequency] = useState(initialData?.repeatFrequency || 1);
     const [doesNotRepeat, setDoesNotRepeat] = useState(initialData?.doesNotRepeat || false);
     const [subtasks, setSubtasks] = useState<Subtask[]>(initialData?.subtasks || []);
+    const [notes, setNotes] = useState(initialData?.notes || '');
     const [newSubtaskText, setNewSubtaskText] = useState('');
     const [newCategory, setNewCategory] = useState('');
     const [isAddingCategory, setIsAddingCategory] = useState(false);
@@ -43,12 +57,13 @@ export function TaskForm({ initialData, categories, onSave, onCancel }: TaskForm
             repeatFrequency,
             doesNotRepeat,
             subtasks,
+            notes,
         });
     };
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-            <div className="w-full max-w-lg bg-slate-900 border border-white/10 rounded-2xl shadow-2xl overflow-hidden scale-100 animate-in zoom-in-95 duration-200">
+            <div className="w-full max-w-3xl bg-slate-900 border border-white/10 rounded-2xl shadow-2xl overflow-hidden scale-100 animate-in zoom-in-95 duration-200">
                 <div className="flex items-center justify-between p-6 border-b border-white/5 bg-slate-800/50">
                     <h2 className="text-xl font-bold text-white">
                         {initialData ? 'Edit Cue Card' : 'New Cue Card'}
@@ -72,6 +87,26 @@ export function TaskForm({ initialData, categories, onSave, onCancel }: TaskForm
                             className="w-full px-4 py-3 bg-slate-950 border border-white/10 rounded-xl focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/50 focus:outline-none transition-all resize-none h-32"
                             placeholder="What task needs to be done?"
                             required
+                        />
+                    </div>
+
+                    <div className="ckeditor-dark">
+                        <label className="block text-sm font-medium text-slate-300 mb-2">
+                            Notes
+                        </label>
+                        <CKEditor
+                            editor={ClassicEditor}
+                            config={{
+                                plugins: [Essentials, Bold, Italic, List, Markdown, Paragraph, Heading, Link],
+                                toolbar: ['bold', 'italic', '|', 'bulletedList', 'numberedList', '|', 'link', 'clear'],
+                                placeholder: 'Add detailed notes, markdown supported...',
+                                licenseKey: 'GPL'
+                            }}
+                            data={notes}
+                            onChange={(_event, editor) => {
+                                const data = editor.getData();
+                                setNotes(data);
+                            }}
                         />
                     </div>
 

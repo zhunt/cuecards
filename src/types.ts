@@ -7,6 +7,7 @@ export interface Card {
     doesNotRepeat?: boolean; // If true, the card does not repeat after being done
     isArchived?: boolean;    // If true, the card is hidden from active sessions
     subtasks?: Subtask[];
+    notes?: string;
 }
 
 export interface Subtask {

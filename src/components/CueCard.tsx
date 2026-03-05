@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion';
 import { Check, SkipForward, Edit2, CheckSquare, Square } from 'lucide-react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { Card } from '../types';
 
 interface CueCardProps {
@@ -31,7 +33,7 @@ export function CueCard({ card, onDone, onSkip, onEdit, onUpdate }: CueCardProps
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.9, y: -20 }}
                 transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                className="w-full max-w-xl"
+                className="w-full max-w-4xl"
             >
                 <div className="relative group perspective-1000">
                     <div className="relative bg-gradient-to-br from-slate-800 to-slate-900 border border-white/10 rounded-3xl p-8 sm:p-12 shadow-2xl shadow-black/50 overflow-hidden">
@@ -55,6 +57,16 @@ export function CueCard({ card, onDone, onSkip, onEdit, onUpdate }: CueCardProps
                         <h2 className="text-2xl sm:text-4xl font-bold leading-tight text-white mb-8">
                             {card.description}
                         </h2>
+
+                        {card.notes && (
+                            <div className="mb-8 p-6 bg-slate-900/50 rounded-xl border border-white/5 shadow-inner">
+                                <div className="prose prose-invert prose-indigo max-w-none">
+                                    <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                                        {card.notes}
+                                    </ReactMarkdown>
+                                </div>
+                            </div>
+                        )}
 
                         {card.subtasks && card.subtasks.length > 0 && (
                             <div className="space-y-3 mb-8">

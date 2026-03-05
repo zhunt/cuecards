@@ -7,3 +7,54 @@
     @apply bg-slate-900 text-slate-100;
   }
 }
+
+/* Custom dark theme overrides for CKEditor 5 */
+.ck.ck-editor__editable_inline {
+    @apply bg-slate-950 border-white/10 text-slate-200 rounded-b-xl px-4 py-2 min-h-[150px] transition-all;
+}
+
+.ck.ck-editor__editable.ck-focused {
+    @apply border-indigo-500 ring-1 ring-indigo-500/50 outline-none;
+}
+
+.ck.ck-toolbar {
+    @apply bg-slate-900 border-white/10 rounded-t-xl mb-0;
+}
+
+.ck.ck-toolbar .ck.ck-toolbar__items {
+    @apply flex-wrap;
+}
+
+.ck.ck-button {
+    @apply text-slate-400 hover:text-slate-200 hover:bg-white/5 transition-colors rounded-lg;
+}
+
+.ck.ck-button.ck-on {
+    @apply bg-indigo-500/20 text-indigo-400;
+}
+
+.ck.ck-button:focus, .ck.ck-button:active {
+    @apply ring-0 outline-none;
+}
+
+.ck.ck-dropdown__panel {
+    @apply bg-slate-900 border-white/10 text-slate-200 rounded-xl shadow-xl;
+}
+
+.ck.ck-list__item .ck-button:hover {
+    @apply bg-white/5;
+}
+
+.ckeditor-dark {
+    @apply rounded-xl overflow-hidden border border-white/10 transition-colors focus-within:border-indigo-500 focus-within:ring-1 focus-within:ring-indigo-500/50;
+}
+
+.ckeditor-dark .ck-editor__main .ck-editor__editable {
+    @apply border-t-0 bg-transparent min-h-[150px];
+    border-radius: 0 0 0.75rem 0.75rem !important;
+}
+
+.ckeditor-dark .ck-toolbar {
+    @apply border-b border-white/10 bg-slate-900/50;
+    border-radius: 0.75rem 0.75rem 0 0 !important;
+}

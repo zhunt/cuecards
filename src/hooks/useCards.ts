@@ -59,10 +59,15 @@ export function useCards() {
     const markDone = async (id: string) => {
         const card = data.cards.find(c => c.id === id);
         if (card) {
+            const hasSubtasks = card.subtasks && card.subtasks.length > 0;
+            const allSubtasksDone = hasSubtasks && card.subtasks!.every(st => st.isCompleted);
+
+            const shouldArchive = card.doesNotRepeat || allSubtasksDone;
+
             const updatedCard = {
                 ...card,
                 lastDone: new Date().toISOString(),
-                ...(card.doesNotRepeat ? { isArchived: true } : {})
+                ...(shouldArchive ? { isArchived: true } : {})
             };
             await updateCard(updatedCard);
         }

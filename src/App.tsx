@@ -16,14 +16,16 @@ function App() {
     const [currentCardIndex, setCurrentCardIndex] = useState(0);
     const navigate = useNavigate();
 
-    // Logic to select cards based on random order and availability
-    // For a real cue card system, we might want a weighted random selection based on 'lastDone'
-    // But for now, let's shuffle them or just iterate.
-
-
-
     // We need a stable list for navigation to work with 'Skip'
     const [sessionCards, setSessionCards] = useState<Card[]>([]);
+
+    const totalTasks = data.cards.length;
+
+    // Calculate how many tasks were completed today
+    const completedToday = useMemo(() => {
+        const today = new Date().toISOString().split('T')[0]; // "YYYY-MM-DD"
+        return data.cards.filter(c => c.lastDone && c.lastDone.startsWith(today)).length;
+    }, [data.cards]);
 
     // Initialize session cards when data loads
     useMemo(() => {
@@ -47,18 +49,26 @@ function App() {
         }
     };
 
+    const handleDeleteCard = async (id: string) => {
+        await deleteCard(id);
+        setSessionCards(prev => prev.filter(c => c.id !== id));
+    };
+
     const handleSaveTask = async (task: any) => {
         if (task.id) {
-            await updateCard(task as Card);
+            const updatedCard = task as Card;
+            await updateCard(updatedCard);
+            setSessionCards(prev => prev.map(c => c.id === updatedCard.id ? updatedCard : c));
         } else {
-            await addCard({ ...task, id: crypto.randomUUID(), lastDone: null });
+            const newCard = { ...task, id: crypto.randomUUID(), lastDone: null };
+            await addCard(newCard);
+            // new cards are added to session 
+            setSessionCards(prev => [...prev, newCard].sort(() => Math.random() - 0.5));
         }
         setIsFormOpen(false);
         setEditingCard(undefined);
-        // Refresh session if needed or just let the hook handle global state
-        // Ideally we update sessionCards too if it's a new card
-        if (!task.id) {
-            // Force a re-fetch or re-shuffle could happen here
+        if (window.location.pathname === '/new') {
+            navigate('/');
         }
     };
 
@@ -84,7 +94,7 @@ function App() {
     }
 
     return (
-        <Layout>
+        <Layout totalTasks={totalTasks} completedToday={completedToday}>
             <Routes>
                 <Route
                     path="/"
@@ -123,7 +133,7 @@ function App() {
                                 setEditingCard(card);
                                 setIsFormOpen(true);
                             }}
-                            onDelete={deleteCard}
+                            onDelete={handleDeleteCard}
                             onAdd={() => {
                                 setEditingCard(undefined);
                                 setIsFormOpen(true);

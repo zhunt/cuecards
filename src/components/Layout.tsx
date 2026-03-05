@@ -4,9 +4,11 @@ import clsx from 'clsx';
 
 interface LayoutProps {
     children: React.ReactNode;
+    totalTasks?: number;
+    completedToday?: number;
 }
 
-export function Layout({ children }: LayoutProps) {
+export function Layout({ children, totalTasks = 0, completedToday = 0 }: LayoutProps) {
     const location = useLocation();
 
     const navItems = [
@@ -21,8 +23,23 @@ export function Layout({ children }: LayoutProps) {
             <nav className="sticky top-0 z-50 backdrop-blur-md bg-slate-900/80 border-b border-white/10">
                 <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="flex items-center justify-between h-16">
-                        <div className="flex-shrink-0 font-bold text-xl tracking-tight bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent">
-                            CueCards
+                        <div className="flex items-center gap-6">
+                            <div className="flex-shrink-0 font-bold text-xl tracking-tight bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent">
+                                CueCards
+                            </div>
+
+                            {/* Scorecard */}
+                            <div className="hidden md:flex items-center gap-4 px-4 py-1.5 bg-slate-950/50 rounded-full border border-white/5">
+                                <div className="flex items-center gap-2">
+                                    <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Tasks</span>
+                                    <span className="text-sm font-bold text-slate-300">{totalTasks}</span>
+                                </div>
+                                <div className="w-px h-4 bg-white/10"></div>
+                                <div className="flex items-center gap-2">
+                                    <span className="text-xs font-semibold text-indigo-500/80 uppercase tracking-wider">Done Today</span>
+                                    <span className="text-sm font-bold text-indigo-400">{completedToday}</span>
+                                </div>
+                            </div>
                         </div>
                         <div className="flex gap-1 sm:gap-4">
                             {navItems.map((item) => {
